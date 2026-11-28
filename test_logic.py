@@ -1,5 +1,5 @@
 import unittest
-from logic import vibration_intensity
+from logic import vibration_intensity, DistanceFilter
 
 class IntensityTests(unittest.TestCase):
     def test_off_when_far(self):
@@ -16,6 +16,16 @@ class IntensityTests(unittest.TestCase):
 
     def test_never_below_minimum_when_on(self):
         self.assertGreaterEqual(vibration_intensity(119), 0.25)
+
+class FilterTests(unittest.TestCase):
+    def test_first_reading_is_returned(self):
+        self.assertEqual(DistanceFilter().update(50), 50)
+
+    def test_ignores_single_outlier(self):
+        f = DistanceFilter(3)
+        f.update(100)
+        f.update(100)
+        self.assertEqual(f.update(5), 100)
 
 if __name__ == "__main__":
     unittest.main()
