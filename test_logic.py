@@ -1,6 +1,14 @@
 import unittest
 from logic import vibration_intensity, DistanceFilter
 
+from logic import vibration_intensity, DistanceFilter, Hysteresis
+
+class HysteresisTests(unittest.TestCase):
+    def test_125_puzzle(self):
+        h = Hysteresis()   # on below 120, off above 130
+        results = [h.update(d) for d in (125, 110, 125, 135, 125)]
+        self.assertEqual(results, [False, True, True, False, False])
+
 class IntensityTests(unittest.TestCase):
     def test_off_when_far(self):
         self.assertEqual(vibration_intensity(200), 0.0)
